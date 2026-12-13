@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-090757-CF82-ErdosCompositeLeastPrimeFactorEventuallyExceedsCutoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "276310ec9af2eefcab288331c3bd5526bcb16bf0fff594ede1ee00940e39c714",
+      "source": {
+        "revision": "64399ce3b7ff234613932a2f3fba3c5cfb651136",
+        "path": "README.md",
+        "sha256": "45a8e8e39cc597d5e68a9cd28f65fb9853eb2bd9f9ed90abecc68fce9d9e8766",
+        "authors": [
+          "Paul Erdős",
+          "Robert B. Eggleton",
+          "John L. Selfridge"
+        ],
+        "locator": "Erdős and Graham, Section 8, printed page 74, first question after the definition of the maximum. Erdős, Section 2, printed page 73, asks the logically opposite question.",
+        "prior_credit": "Erdős recorded work with Eggleton and Selfridge. Sarosh Adenwalla observed the equivalence with Erdős Problem 430. Tao identified a sufficient condition involving gaps between semiprimes."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there an integer $N\\ge 5$ such that $F(n)>n$ for every integer $n\\ge N$?",
+          "title": "Eventual excess for composites and their least prime factors (Erdős Problems 385 and 430)",
+          "value": "This target tests whether every sufficiently large cutoff has a composite below it whose least prime divisor exceeds its distance from the cutoff."
+        },
+        "zh": {
+          "statement": "是否存在整数 $N\\ge 5$，使得每个整数 $n\\ge N$ 都满足 $F(n)>n$？",
+          "title": "合数及其最小素因子的最终正盈余（Erdős 第 385 与 430 题）",
+          "value": "这一命题检验每个充分大的截点以下是否都有合数，其最小素因子大于该合数到截点的距离。"
+        }
+      }
+    }
+  }
 }
