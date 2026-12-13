@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an integer $N\\ge 5$ such that $F(n)>n$ for every integer $n\\ge N$?",
+      "id": "eventual-quantifier-en",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在整数 $N\\ge 5$，使得每个整数 $n\\ge N$ 都满足 $F(n)>n$？",
+      "id": "eventual-quantifier-zh",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each composite positive integer $m$, let $p(m)$ be its least prime divisor. For an integer $n\\ge 5$, define\n\n$$F(n)=\\max_{\\substack{1<m<n\\\\ m\\text{ is composite}}}\\bigl(m+p(m)\\bigr).$$\n\nThe maximum exists because the set is finite and contains the value for the composite integer four.",
+      "id": "composite-maximum-en",
+      "lean_fragment": "∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n < m + Nat.minFac m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个合数 $m$，记其最小素因子为 $p(m)$。对整数 $n\\ge 5$，定义\n\n$$F(n)=\\max_{\\substack{1<m<n\\\\ m\\text{ 为合数}}}\\bigl(m+p(m)\\bigr).$$\n\n取值集合有限，且包含合数四对应的值，故最大值存在。",
+      "id": "composite-maximum-zh",
+      "lean_fragment": "∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n < m + Nat.minFac m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57db2bebc7f2a10509785684f24242fe65e40195",
+  "reading": {
+    "en": {
+      "contribution": "A proof must supply a composite witness for every cutoff beyond a single threshold. A disproof must produce arbitrarily large cutoffs where adding any eligible composite to its least prime factor gives at most the cutoff. These conclusions also settle the corresponding directions of the sequence question.",
+      "credit": "The 1980 book by Paul Erdős and Ronald L. Graham states the two questions and credits Selfridge with preliminary calculations for the sequence version. Erdős’s 1979 paper refers to related joint work with Robert B. Eggleton and John L. Selfridge, and the modern index credits the three for the question and Sarosh Adenwalla for the equivalence. Terence Tao gave a sufficient condition using short gaps between semiprimes and discussed the sieve parity barrier.",
+      "motivation": "For each cutoff, look for a smaller composite whose least prime factor exceeds its distance from the cutoff. Sorting every integer greater than one that passes this distance test gives the sequence in Erdős Problem 430.",
+      "statement": "Is there an integer $N\\ge 5$ such that $F(n)>n$ for every integer $n\\ge N$?",
+      "title": "Eventual excess for composites and their least prime factors (Erdős Problems 385 and 430)"
+    },
+    "zh": {
+      "contribution": "证明需要给出一个统一阈值，并为阈值以后的每个截点找到合数见证。否证需要找到任意大的截点，使每个符合范围的合数加上它的最小素因子后都不超过该截点。这两种结果也分别回答了序列问题的肯定和否定方向。",
+      "credit": "Erdős 与 Graham 的 1980 年专著载有两问，并将序列版本的初步计算归于 Selfridge。Erdős 的 1979 年独著提到与 Eggleton、Selfridge 合作的相关研究。现代索引将问题归于三人，将等价观察归于 Sarosh Adenwalla。Tao 给出了依赖半素数间距的充分条件，并讨论了筛法奇偶障碍。",
+      "motivation": "寻找截点以下的合数，使它的最小素因子大于它到截点的距离。把所有大于一且符合距离条件的整数按降序排列，就得到 Erdős 第 430 题的序列。",
+      "statement": "是否存在整数 $N\\ge 5$，使得每个整数 $n\\ge N$ 都满足 $F(n)>n$？",
+      "title": "合数及其最小素因子的最终正盈余（Erdős 第 385 与 430 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-090757-CF82-ErdosCompositeLeastPrimeFactorEventuallyExceedsCutoff",
+  "review_scope": {
+    "boundary_cases": "n≤4 时没有候选合数。n=5 时唯一候选 4 给 F(5)=6。n=8 时合数只有 4 和 6，F(8)=8，严格不等式失败。E430 的 1 若按全称空真入列，会作为末项使问题平凡，故按现代 (7,5) 的实例排除 1。",
+    "correspondence": {
+      "conclusion": "每个 n≥N 都有 F(n)>n。取到最大值的合数给出 Lean 所需的严格不等式，反向由任一见证得到 F(n)≥m+p(m)>n。n=m+p(m) 属于失败一侧。",
+      "correspondence": "令 d=n−m。专著第 85 页从 d₁=1 起逐个选取更大的最小合格 d。以 m=n−d 改写，m₁=n−1，随后逐个选最大未枚举的合格 m。按现代 n=8 示例取 1<m<n 时，全部条件等价于 p(m)>d，也就等价于 m+p(m)>n。作为上游交叉核验，固定 E385 第 58 行把同一有限最大值比较置于 atTop。[专著印本第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [E430](https://www.erdosproblems.com/430#neutral) · [固定上游 Lean 第 58 行](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/385.lean#L58)",
+      "definitions": "固定 n≥5，令 Cₙ 为满足 1<m<n 的合数集合，p(m) 为最小素因子，F(n) 为 Cₙ 上 m+p(m) 的最大值。Lean 用 1 < m ∧ ¬ Nat.Prime m 表达合数资格，用 Nat.minFac m 表达 p(m)。",
+      "hypotheses": "阈值 N 先确定，每个 n≥N 各自选取 m。m 取自然数且满足 1<m<n 与非素性。纸面把 N 限在 ≥5，保证 F(n) 有定义。Lean 的见证式容许任意自然数 N，随后可提高到 max(N,5)。",
+      "reviewer": "site-review-ApQKeqXSpShJ7EiQaMvreOZF3oEckK4_bBrsSNATtYE",
+      "scope": "共同目标是 E385 第一问和 E430 所问的唯一最终断言。E385 第二问的盈余趋于无穷及 1979 年的近平方根下界是单独的强要求。1979 年随后转向 n+i 与 B(n,g)，其上侧分析的适用范围也不同。原书第 85 页把初步计算归于 Selfridge，现代索引把两题的等价观察归于 Sarosh Adenwalla。[专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [专著印本第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [E385](https://www.erdosproblems.com/385) · [E430](https://www.erdosproblems.com/430#neutral)",
+      "source_statement": "1980 年印本第 73 页明确写 “the least prime factor of x”，第 74 页以 m<n、m≠prime 为下标取 m+p(m) 的最大值，问 “Is F(n)>n for n>n₀?”。1979 年 §2 第 73 页扫描清楚印为 1≤m<n 且 m composite，因 1 不是合数，等同于冻结题面的 1<m<n。“Is it true that F(n)≤n for infinitely many n?” 正好询问这个最终命题的否定。[专著印本第 73 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3)"
+    },
+    "dependencies": "转换只用自然数次序、素因子定义、有限非空集合取到最大值和 n−m 的算术。冻结文件导入 Mathlib，声明把原问写成闭合 Prop。指定的 KaTeX 0.19.1 使用 throwOnError 与 strict:error 验证两语各六处行内和一处显示公式，并核对最大值下标与中文文本的渲染输出。[固定上游 Lean 第 58 行](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/385.lean#L58)",
+    "domains": "题面中 N≥5、n≥N、1<m<n 容许直接把整数变量视为自然数。两种域上的加法和序在这些数上相同。原书严格阈值 n>n₀ 可改为 n≥max(5,n₀+1)。从 n≥N 的解取 n₀=N 即可推出原式。",
+    "nonvacuity": "每个 n≥5 让合数 4 入候选集，有限最大值可取到。所有 n≥5 的奇截点均有 m=n−1 作见证，所有偶截点 n≥6 均有 m=n−2 使 m+p(m)=n。因此有真例和取等号的假例，有限例外不能否证最终量词。",
+    "preparer": "site-publication-57db2bebc7f2a10509785684f24242fe65e40195",
+    "reviewer": "site-review-ApQKeqXSpShJ7EiQaMvreOZF3oEckK4_bBrsSNATtYE",
+    "source_sha256": "dc4abe2ca498e8f780645868b6c4712e48fa44d777dd5ca8ec51b9c4c07cb2a0",
+    "target_digest": "276310ec9af2eefcab288331c3bd5526bcb16bf0fff594ede1ee00940e39c714"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Robert B. Eggleton",
+      "John L. Selfridge"
+    ],
+    "locator": "Erdős and Graham, Section 8, printed page 74, first question after the definition of the maximum. Erdős, Section 2, printed page 73, asks the logically opposite question.",
+    "path": "README.md",
+    "prior_credit": "Erdős recorded work with Eggleton and Selfridge. Sarosh Adenwalla observed the equivalence with Erdős Problem 430. Tao identified a sufficient condition involving gaps between semiprimes.",
+    "revision": "57db2bebc7f2a10509785684f24242fe65e40195",
+    "sha256": "dc4abe2ca498e8f780645868b6c4712e48fa44d777dd5ca8ec51b9c4c07cb2a0"
+  },
+  "source_digest": "dc4abe2ca498e8f780645868b6c4712e48fa44d777dd5ca8ec51b9c4c07cb2a0",
+  "sources": {
+    "README.md": {
+      "sha256": "dc4abe2ca498e8f780645868b6c4712e48fa44d777dd5ca8ec51b9c4c07cb2a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n < m + Nat.minFac m\n)\n",
+    "state": "preparing",
+    "target_digest": "276310ec9af2eefcab288331c3bd5526bcb16bf0fff594ede1ee00940e39c714"
+  },
+  "target_id": "proposition"
+}
