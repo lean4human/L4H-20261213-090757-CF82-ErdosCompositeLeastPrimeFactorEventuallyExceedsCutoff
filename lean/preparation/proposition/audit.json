@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=N 已在冻结题面的全称范围内。单个 n=8 的 F(8)=8 是严格不等式的反例，可由提高阈值越过。",
+      "clause": "eventual-quantifier-en",
+      "conclusion": "n<F(n) 与某个 m 的 n<m+p(m) 点态等价。原书的 n>n₀ 可由 n≥N 保证，反向取 N=max(5,n₀+1)。",
+      "definitions": "英文的 F(n) 是合数 m<n 的 m+p(m) 的最大值。p(m) 用最小素因子，取值只依赖 m。",
+      "dependencies": "上游 ∀ᶠ n in atTop 等价于存在 N 使其后每个 n 成立。n≥5 的有限非空上确界是最大值，允许改写成见证。",
+      "hypotheses": "英文限定整数 N≥5，因此 n≥N 与 1<m<n 涉及的数均可作为自然数。将 Lean 的 N 提到 max(N,5) 保留通用证明。",
+      "nonvacuity": "任何固定阈值仍涵盖无限多个自然数并且 n≥5 时总有合数 4 属于最大值范围。比如 n=5 取 4 达到 6。",
+      "quantifiers": "外层只存在一个阈值 N，内层对所有 n≥N 量化。m 的存在量词在 n 之后，允许不同截点使用不同的合数。",
+      "scope_and_credit": "阈值对应 1980 年 Erdős 与 Graham 专著第 74 页的第一问。邻接的第二问要求盈余超过每个固定量。[专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [固定上游 Lean 第 58 行](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/385.lean#L58)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=8 时 6+2=8，仅取到等号。即使列出许多这样的截点，若仍存在上界，就不满足否定的全称阈值。",
+      "clause": "eventual-quantifier-zh",
+      "conclusion": "在失败截点上，每个合数 m<n 都有 m+p(m)≤n。若失败截点无界，这些 n 否证 E385 第一问和 E430 的共同最终量词。",
+      "definitions": "以 B={n≥5∣F(n)≤n} 表示失败截点集合。自然数上 B 无界等价于 B 无穷，这使否定式与 1979 年问法一致。",
+      "dependencies": "对有限非空集合，最大值不超过 n 等价于集合每个元素不超过 n。自然数上有界子集有限，给出无穷多个失败的等价表述。",
+      "hypotheses": "否证时可把任给阈值提升到至少 5 再找 n。对 n 的局部条件仍须对每个 1<m<n 的合数检验。",
+      "nonvacuity": "n=5 满足严格超过，n=6 与 n=8 取等号。n≥5 的所有奇数截点都可以取偶合数 n−1，说明失败从不覆盖整个尾部。",
+      "quantifiers": "中文的“存在”只约束一个 N，“每个”覆盖其后的全部 n。否定后顺序为任给阈值，再找不小于阈值的失败截点。",
+      "scope_and_credit": "1979 年 Erdős 的期刊原文问的是无限多次失败，并提到与 Eggleton 和 Selfridge 的相关研究。1980 年专著用最终成功提问。[1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=5 时 Cₙ={4}。n=8 时 Cₙ={4,6}，6 的最小素因子为 2，虽接近截点也因等号而不合格。",
+      "clause": "composite-maximum-en",
+      "conclusion": "令获选的合数为 m。存在 n<m+Nat.minFac m 即推出 n<F(n)。反向取 Cₙ 上的最大值实现者可得四项合取。",
+      "definitions": "对自然数 m>1，非素等价于合数，Nat.minFac m 是 m 的最小素因子。m+p(m) 的加数均为自然数。",
+      "dependencies": "合数的最小素因子至少为 2 且至多为 √m。只依赖次序与有限性即可证明 F(n)<n+√n 及最大值与合取的转换。",
+      "hypotheses": "1<m 排除 0 与 1，m<n 排除截点自身。1979 年印本写 1≤m<n 且 m composite，合数条件自然排除了 1。",
+      "nonvacuity": "每个 n≥5 至少有 4 可参与比较。利用偶合数 m=n−1 可在每个奇数截点 n≥5 提供真正的严格见证。",
+      "quantifiers": "固定任意 n≥5 后在有限 Cₙ 上比较。见证式只需要某一个合数 m，而 F(n)>n 时取实现最大值的 m 即可。",
+      "scope_and_credit": "专著第 73 页的小写 p 是最小素因子。1979 年明确区分小写 p 与最大素因子大写 P，冻结题面选用小写 p 及合数范围。[专著印本第 73 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=8 时 7、5 合格，6 的最小素因子等于距离，2、3、4 的最小素因子小于距离。若准许 1，它的素因子全称条件为空真，会多出末项。",
+      "clause": "composite-maximum-zh",
+      "conclusion": "若 F(n)>n，取达到最大值的合数，它进入降序序列。若序列含合数，则该项给出严格超过的见证。若序列全为素数，逐点互推给出 F(n)≤n。",
+      "definitions": "对 1<m<n，所有素因子大于 n−m 等价于其最小素因子大于 n−m。用 m=n−d 将原书递增的距离改为递减的数。",
+      "dependencies": "减法只在 m<n 时作正整数距离，故 p(m)>n−m 与 m+p(m)>n 等价。有限降序无跳项，保证见证能从两个表述互相传递。",
+      "hypotheses": "m=n−1>1 是起点，距离为 1，所有素因子都至少为 2。以后每步取剩余合格数的最大者，有限性保证终止并枚举完全。",
+      "nonvacuity": "序列总从 n−1 开始，但是否含合数会变化。n=5 的起点 4 是合数，n=8 的两项全为素数。",
+      "quantifiers": "对每个 n≥5 单独构造降序枚举。先逐点证明存在合格合数等价于序列中出现合数，再加上同一个最终量词。",
+      "scope_and_credit": "第 85 页记录 Selfridge 的初步计算，现代索引将等价观察归于 Sarosh Adenwalla。E385 解释段误写 aⱼ−p(aⱼ)>n，其左侧小于 n。按两题定义取加号。[专著印本第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [E430](https://www.erdosproblems.com/430#neutral) · [E385](https://www.erdosproblems.com/385)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f2659a7363f0b1976df303f83b8ed5a21f03aba90bd71d4f502964c2b819cf4",
+  "repository": "lean4human/L4H-20261213-090757-CF82-ErdosCompositeLeastPrimeFactorEventuallyExceedsCutoff",
+  "reviewer_operation": "site-review-ApQKeqXSpShJ7EiQaMvreOZF3oEckK4_bBrsSNATtYE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标 revision=3，sourceRevision=57db2bebc7f2a10509785684f24242fe65e40195，targetDigest=276310ec9af2eefcab288331c3bd5526bcb16bf0fff594ede1ee00940e39c714。README 的两语题名、题面、定义及来源与管理详情一致，登记的 Lean 陈述连续出现在 Target.lean，实际 Target.lean 字节的 SHA-256 与冻结摘要一致。\n\n专著第 73 页定义小写 p 为最小素因子。第 74 页公式写 m<n 且 m≠prime，p(m) 的定义需要 m>1。1979 年印本直接写 1≤m<n、m composite，严格下界在保留合数资格时等价。协调文写成“明确采用 1<m<n”给出同样集合，但原件逐字边界为 1≤m。专著第 74 页接连提出最终严格超过和盈余趋于无穷两问。固定上游 Lean 的 F 是对 m<n 且 m.Composite 的 m+m.minFac 取 sSup，第 58 行是 ∀ᶠ n in atTop, n < F n，并保留 sorry。n≥5 时 sSup 达到于合数，最终量词允许把阈值提升到 5。第 64 行的第二问及第 70 行的平方根尺度变体是不同声明。[专著印本第 73 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [固定上游 Lean 第 58 行](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/385.lean#L58)\n\n第 85 页原件从距离 d₁=1 起选最小合格的下一距离，印为 n−d>0 和“all prime factors”超过 d。令 m=n−d。若按字面放入 1，素因子全称条件在空集上成立，1 成为末项，整题即平凡。现代索引虽写 [1,n)，但 n=8 的演示明确说 7、5 后停止。逐个检查 n=8，只有 7 的最小素因子 7 大于距离 1，5 的最小素因子 5 大于距离 3。6 遇到 2=2，2、3、4 均小于各自距离。这样确定有效域 1<m<n。n−1 合格，每步选择余下合格数的最大值，因此序列恰为 Sₙ={m∣1<m<n 且 p(m)>n−m} 的完整降序枚举。对任意 n≥5，F(n)>n 当且仅当 Sₙ 含合数。见证可由取最大值或选取该合数项分别传递。F(n)≤n 当且仅当该序列全是素数。于是证明与否证各自同向传递。E385 索引的解释段误用 aⱼ−p(aⱼ)>n。因 aⱼ<n，这个式子无法成立，距离条件给出的正确式是 aⱼ+p(aⱼ)>n。冻结题面及 Lean 已使用加号。[专著印本第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [E430](https://www.erdosproblems.com/430#neutral) · [E385](https://www.erdosproblems.com/385)\n\n1979 年第 73 页首段的问法是 F(n)≤n 是否发生无限多次。否定冻结目标给出 ∀N≥5，∃n≥N，∀合数 1<m<n，m+p(m)≤n。任何阈值之后还有失败，当且仅当失败集无穷。对奇数 n≥5，m=n−1 给出 F(n)≥n+1。对偶数 n≥6，m=n−2 给出 F(n)≥n，故定义域内的失败总是 F(n)=n。首段报告三人合作语境下，某些合理素数猜想会使失败只发生有限次，说明的是条件性肯定 1980 年方向，并未给出无条件结论。相邻的近平方根下界也是此方向的更强猜测。印本“Trivially, F(n)>n+√n”方向有误，由 p(m)≤√m 与 m<n 得 F(n)<n+√n。紧接的 n+i、B(n,g) 是上侧问题。[1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70)\n\nTao 给出另一项清楚的充分条件。若某个 2<u<3 的受限半素数在固定倍数区间上的最大间隔为 o(x^{1/u})，则每个充分大的 n 可在下方距离 o(n^{1/u}) 处找到 m=pq，且 p、q 均至少为正的常数乘 n^{1/u}。于是 p(m)−(n−m) 为正并趋于无穷，故这个条件可以解决两问。Tao 讨论用 h=n^{1/u} 筛去小素因子后仅余素数与半素数，筛法须保证有合数留下，奇偶障碍及可能的 Siegel 零点妨碍这一点。该文的条件和障碍不构成证明或否证。无条件地，若 n−1 是合数则它是见证，故失败截点都属于素数加 1 的零密度子集。零密度与有限计算均无法决定失败是否无界。固定现代索引未列出证明或证明声称，并把 A322293 链作相关序列。本次限定原件未独立核实 OEIS 条目的署名与具体搜索范围，也未从该快照回推管理详情所列的历史核对日期。所审原件没有给出完整的证明或否证。[Tao 2024](https://terrytao.wordpress.com/2024/08/19/erdos-problem-385-the-parity-problem-and-siegel-zeroes/) · [E385](https://www.erdosproblems.com/385) · [E430](https://www.erdosproblems.com/430#neutral)\n\n1979 年是 Paul Erdős 的独著，原句 “Many related questions occur in a forth-coming triple paper of Eggleton, Selfridge and myself” 支持三人共同工作的出处。现代 E385 给三人提问归功。未见该三人拟发表论文的正式出版事实，Tao 亦以其所知说明未曾刊出。1980 年第 74、85 页的出版出处归 Erdős 与 Graham，第 85 页初步计算归 Selfridge，两题等价观察归 Sarosh Adenwalla，半素数充分条件与筛法分析归 Tao。冻结登记的作者列与书刊引用符合这些各自的归功。[1979 期刊印本第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [专著印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [专著印本第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [E385](https://www.erdosproblems.com/385) · [E430](https://www.erdosproblems.com/430#neutral) · [Tao 2024](https://terrytao.wordpress.com/2024/08/19/erdos-problem-385-the-parity-problem-and-siegel-zeroes/)",
+  "source_digest": "dc4abe2ca498e8f780645868b6c4712e48fa44d777dd5ca8ec51b9c4c07cb2a0",
+  "target_id": "proposition"
+}
