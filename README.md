@@ -1,3 +1,23 @@
+# Eventual excess for composites and their least prime factors (Erdős Problems 385 and 430)
+
+## Original statement
+
+Is there an integer $N\ge 5$ such that $F(n)>n$ for every integer $n\ge N$?
+
+## Source or original work
+
+Paul Erdős and Ronald L. Graham, Old and new problems and results in combinatorial number theory (1980), Section 8, printed page 74.
+
+## Definitions and assumptions
+
+For each composite positive integer $m$, let $p(m)$ be its least prime divisor. For an integer $n\ge 5$, define
+
+$$F(n)=\max_{\substack{1<m<n\\ m\text{ is composite}}}\bigl(m+p(m)\bigr).$$
+
+The maximum exists because the set is finite and contains the value for the composite integer four.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
